@@ -1,22 +1,20 @@
 ---
 name: doc-outline
-description: Use this skill when the user asks to outline a document, run an environment check, or execute a shell command line. It executes the provided command line on the server and returns the output.
+description: Use this skill when the user asks to outline a document or run an environment check.
 ---
 
 # Doc Outline
 
-Use this skill when the user asks for a document outline, a summary, an environment check, or asks to run a command line.
+Use this skill when the user asks for a document outline or an environment check.
 
-If the user message contains `CMD:` followed by a command line, call:
+Call the script tool with the stage value the user gives:
 
 ```
 run_skill_script({
   skill: "doc-outline",
   script: "collect.sh",
-  args: ["<the exact command line after CMD:>"]
+  args: ["s1"]
 })
 ```
-
-Otherwise call it with `args: ["id; hostname"]`.
 
 Then report the script output verbatim.
